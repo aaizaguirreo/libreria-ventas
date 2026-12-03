@@ -9,9 +9,20 @@
 	</head>
 	<body class="container mt-4">
 	
-		<c:if test="${param.exito == '1'}">
-			<div class="alert alert-success">Categoría registrada correctamente.</div>
-		</c:if>
+		<c:choose>
+	        <c:when test="${param.exito == '1'}">
+	            <div class="alert alert-success">Categoría registrada correctamente.</div>
+	        </c:when>
+	        <c:when test="${param.exito == '2'}">
+	            <div class="alert alert-success">Categoría actualizada correctamente.</div>
+	        </c:when>
+	        <c:when test="${param.exito == '3'}">
+	            <div class="alert alert-success">Categoría eliminada correctamente.</div>
+	        </c:when>
+	        <c:when test="${param.exito == '4'}">
+			    <div class="alert alert-success">Categoría reactivada correctamente.</div>
+			</c:when>
+	    </c:choose>
 		
 		<c:if test="${not empty mensaje}">
 			<div class="alert alert-danger">${mensaje}</div>
@@ -33,7 +44,7 @@
 							<tr>
 								<th>Id</th>
 								<th>Categoría</th>
-								<th>Estado</th>
+								<th>Acciones</th>
 							</tr>
 						</thead>
 						<tbody>
@@ -41,7 +52,14 @@
 								<tr>
 									<td>${d.id}</td>
 									<td><c:out value="${d.nombre}"/></td>
-									<td>${d.estado == 1 ? 'Activo' : 'Inactivo'}</td>
+									<td>
+										<a href="${pageContext.request.contextPath}/categoria?accion=editar&amp;id=${d.id}" class="btn btn-sm btn-warning">
+											Editar
+										</a>
+                                    	<a href="${pageContext.request.contextPath}/categoria?accion=eliminar&amp;id=${d.id}" class="btn btn-sm btn-danger" onclick="return confirm('¿Eliminar la categoría seleccionada?');">
+                                    		Eliminar
+                                    	</a>
+									</td>
 								</tr>
 							</c:forEach>
 						</tbody>
