@@ -1,0 +1,21 @@
+:root {
+	--color-libreria: rgb(11, 94, 215);
+}
+
+body {
+	background-color: #f8f9fa;
+}
+
+.navbar-libreria {
+	background-color: var(--color-libreria);
+}
+
+.contenido {
+	padding-top: 1.5rem;
+	padding-bottom: 2rem;
+	min-height: calc(100vh - 56px - 60px);
+}
+
+.footer-libreria {
+	background-color: #ffffff;
+}
