@@ -1,6 +1,6 @@
 # Sistema de ventas para una librería
 Proyecto grupal desarrollado para el curso de **Lenguaje de Programación I** en Cibertec. 
-Aplicación web con Java (servlets, JSP, JDBC, patrones DAO y Factory, filtros, listeners, custom tag y AJAX) y base de datos MySQL.
+Aplicación web con Java (servlet 4.0, JSP/JSTL, JDBC, patrones DAO y Factory) y base de datos MySQL.
 
 ## Integrantes
 
@@ -12,15 +12,31 @@ Aplicación web con Java (servlets, JSP, JDBC, patrones DAO y Factory, filtros, 
 | I4 (nombre) | Transacción de venta |
 | I5 (nombre) | Datos y reportes |
 
+## Estado actual (en elaboración)
+- Login, logout y sesiones.
+- Esquema de la base de datos.
+- Datos de prueba.
+- Mantenimiento de libros y sus categorías.
+
 ## Tecnologías
 - Java 21 LTS (compatible también con JDK 25; el proyecto compila con `--release 21`).
 - Eclipse IDE for Enterprise Java and Web Developers
 - Apache Tomcat v9.0 (Servlet 4.0), registrado en Eclipse con el nombre exacto `Apache Tomcat v9.0`.
 - MySQL 8
-- MySQL Connector/J 9.1.0 (en `src/main/webapp/WEB-INF/lib/`).
+- MySQL Connector/J 9.1.0 (`src/main/webapp/WEB-INF/lib/mysql-connector-j-9.1.0.jar`).
 - Bootstrap 5
 
-> No usar Tomcat 10/11 sin migrar el código: usan `jakarta.servlet.*` y este proyecto es Servlet 4.0 (`javax.servlet.*`).
+## Base de datos
+- Base de datos: `libreria_db`.
+- Usuario de conexión:
+  - Usuario: `libreria`
+  - Contraseña: `libreria123`
+- Scripts (ejecutar en este orden):
+  - `sql/01_esquema.sql`: crea la base de datos, el usuario y las tablas.
+  - `sql/02_datos.sql`: carga roles, usuarios, categorías, libros y datos de prueba.
+- Credenciales de prueba:
+  - "admin", "admin123"
+  - "vendedor", "vendedor123"
 
 ## Cómo ejecutar el proyecto
 1. Clonar el repositorio.
