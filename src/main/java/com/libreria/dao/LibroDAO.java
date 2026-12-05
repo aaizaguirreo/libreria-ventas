@@ -7,7 +7,7 @@ import com.libreria.model.LibroModel;
 
 public interface LibroDAO {
 	
-	// Devuelve "-1" cuando el nombre es duplicado
+	// Devuelve "-1" cuando el ISBN es duplicado
 	int DUPLICADO = -1;
 
 	int insertar(LibroModel libro);
