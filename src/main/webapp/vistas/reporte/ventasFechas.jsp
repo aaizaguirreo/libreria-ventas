@@ -1,0 +1,68 @@
+<%@ page language="java" contentType="text/html; charset=UTF-8" pageEncoding="UTF-8"%>
+<%@ taglib prefix="c" uri="http://java.sun.com/jsp/jstl/core" %>
+<%-- Para dar formato a monedas y fechas: --%>
+<%@ taglib prefix="fmt" uri="http://java.sun.com/jsp/jstl/fmt" %>
+<fmt:setLocale value="es_PE"/>
+<c:set var="titulo" value="Reporte de ventas por fechas" scope="request"/>
+<%@ include file="/WEB-INF/vistas/comun/cabecera.jspf" %>
+
+<h3>Reporte de ventas por rango de fechas</h3>
+
+<c:if test="${not empty mensaje}">
+	<div class="alert alert-danger">${mensaje}</div>
+</c:if>
+
+<form method="get" action="${pageContext.request.contextPath}/reporte/ventas-fechas" class="row g-3 mb-4">
+	<div class="col-md-4">
+		<label for="inicio" class="form-label">Fecha inicial</label>
+		<input type="date" id="inicio" name="inicio" class="form-control" required value="<c:out value='${inicio}'/>">
+	</div>
+	<div class="col-md-4">
+		<label for="fin" class="form-label">Fecha final</label>
+		<input type="date" id="fin" name="fin" class="form-control" required value="<c:out value='${fin}'/>">
+	</div>
+	<div class="col-md-4 d-flex align-items-end">
+		<button type="submit" class="btn btn-primary">Consultar</button>
+		<button type="button" class="btn btn-outline-secondary ms-2" onclick="window.print()">Imprimir</button>
+	</div>
+</form>
+
+<c:choose>
+	<c:when test="${empty data and empty mensaje}">
+		<div class="alert alert-info">No hay ventas registradas en el rango seleccionado.</div>
+	</c:when>
+	<c:when test="${not empty data}">
+		<div class="table-responsive">
+			<table class="table table-striped table-hover align-middle">
+				<thead class="table-dark">
+					<tr>
+						<th>Venta</th>
+						<th>Fecha</th>
+						<th>Cliente</th>
+						<th>Vendedor</th>
+						<th class="text-end">Total</th>
+					</tr>
+				</thead>
+				<tbody>
+					<c:forEach var="f" items="${data}">
+						<tr>
+							<td>${f.idVenta}</td>
+							<td><fmt:formatDate value="${f.fecha}" pattern="dd/MM/yyyy HH:mm"/></td>
+							<td><c:out value="${f.cliente}"/></td>
+							<td><c:out value="${f.vendedor}"/></td>
+							<td class="text-end">S/ <fmt:formatNumber value="${f.total}" pattern="#,##0.00"/></td>
+						</tr>
+					</c:forEach>
+				</tbody>
+				<tfoot>
+					<tr class="table-secondary fw-bold">
+						<td colspan="4">Número de ventas: ${cantidadVentas}</td>
+						<td class="text-end">S/ <fmt:formatNumber value="${montoTotal}" pattern="#,##0.00"/></td>
+					</tr>
+				</tfoot>
+			</table>
+		</div>
+	</c:when>
+</c:choose>
+
+<%@ include file="/WEB-INF/vistas/comun/pie.jspf" %>
