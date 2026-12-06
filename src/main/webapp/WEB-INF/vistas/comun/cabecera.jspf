@@ -7,6 +7,9 @@
 	<title><c:out value="${not empty titulo ? titulo : 'Librería'}"/></title>
 	<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css">
 	<link rel="stylesheet" href="${pageContext.request.contextPath}/css/estilos.css">
+	<c:if test="${dataTables}">
+		<link rel="stylesheet" href="https://cdn.datatables.net/2.1.8/css/dataTables.bootstrap5.min.css">
+	</c:if>
 	<script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
 </head>
 <body>

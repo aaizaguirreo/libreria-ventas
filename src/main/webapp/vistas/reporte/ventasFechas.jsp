@@ -3,6 +3,7 @@
 <%-- Para dar formato a monedas y fechas: --%>
 <%@ taglib prefix="fmt" uri="http://java.sun.com/jsp/jstl/fmt" %>
 <fmt:setLocale value="es_PE"/>
+<c:set var="dataTables" value="true" scope="request"/>
 <c:set var="titulo" value="Reporte de ventas por fechas" scope="request"/>
 <%@ include file="/WEB-INF/vistas/comun/cabecera.jspf" %>
 
@@ -33,7 +34,7 @@
 	</c:when>
 	<c:when test="${not empty data}">
 		<div class="table-responsive">
-			<table class="table table-striped table-hover align-middle">
+			<table id="tablaVentas" class="table table-striped table-hover align-middle">
 				<thead class="table-dark">
 					<tr>
 						<th>Venta</th>
@@ -46,17 +47,17 @@
 				<tbody>
 					<c:forEach var="f" items="${data}">
 						<tr>
-							<td>${f.idVenta}</td>
-							<td><fmt:formatDate value="${f.fecha}" pattern="dd/MM/yyyy HH:mm"/></td>
+							<td data-order="${f.idVenta}">${f.idVenta}</td>
+							<td data-order="${f.fecha.time}"><fmt:formatDate value="${f.fecha}" pattern="dd/MM/yyyy HH:mm"/></td>
 							<td><c:out value="${f.cliente}"/></td>
 							<td><c:out value="${f.vendedor}"/></td>
-							<td class="text-end">S/ <fmt:formatNumber value="${f.total}" pattern="#,##0.00"/></td>
+							<td class="text-end" data-order="${f.total}">S/ <fmt:formatNumber value="${f.total}" pattern="#,##0.00"/></td>
 						</tr>
 					</c:forEach>
 				</tbody>
 				<tfoot>
 					<tr class="table-secondary fw-bold">
-						<td colspan="4">Número de ventas: ${cantidadVentas}</td>
+						<td colspan="4">Número de ventas del rango: ${cantidadVentas}</td>
 						<td class="text-end">S/ <fmt:formatNumber value="${montoTotal}" pattern="#,##0.00"/></td>
 					</tr>
 				</tfoot>
@@ -64,5 +65,18 @@
 		</div>
 	</c:when>
 </c:choose>
+<script src="https://cdn.datatables.net/2.1.8/js/dataTables.min.js"></script>
+<script src="https://cdn.datatables.net/2.1.8/js/dataTables.bootstrap5.min.js"></script>
+<script>
+$(function () {
+	const tabla = $('#tablaVentas');
+	if (tabla.length === 0) return;
 
+	tabla.DataTable({
+		language: { url: 'https://cdn.datatables.net/plug-ins/2.1.8/i18n/es-ES.json' },
+		order: [[1, 'asc']],
+		pageLength: 10
+	});
+});
+</script>
 <%@ include file="/WEB-INF/vistas/comun/pie.jspf" %>
