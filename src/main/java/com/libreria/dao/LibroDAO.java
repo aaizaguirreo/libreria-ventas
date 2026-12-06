@@ -23,4 +23,6 @@ public interface LibroDAO {
 	// Buscar en categoría para el "select"
 	List<CategoriaModel> listarCategoriasActivas();
 	
+	List<LibroModel> buscar(String texto, int idCategoria, boolean soloConStock);
+	
 }

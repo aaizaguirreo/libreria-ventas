@@ -160,6 +160,52 @@ public class MySQLLibroDAO implements LibroDAO{
 		return lista;
 	}
 
+	@Override
+	public List<LibroModel> buscar(String texto, int idCategoria, boolean soloConStock) {
+		List<LibroModel> lista = new ArrayList<>();
+		List<Object> parametros = new ArrayList<>();
+		StringBuilder sql = new StringBuilder(SELECT_BASE).append("WHERE l.estado = 1 ");
+
+		if (texto != null && !texto.trim().isEmpty()) {
+			String patron = "%" + texto.trim() + "%";
+			sql.append("AND (l.titulo LIKE ? OR l.autor LIKE ? OR l.isbn LIKE ?) ");
+			parametros.add(patron);
+			parametros.add(patron);
+			parametros.add(patron);
+		}
+		if (idCategoria > 0) {
+			sql.append("AND l.id_categoria = ? ");
+			parametros.add(idCategoria);
+		}
+		if (soloConStock) {
+			sql.append("AND l.stock > 0 ");
+		}
+		sql.append("ORDER BY l.titulo");
+
+		try (Connection con = ConexionFactory.getConnection();
+				PreparedStatement ps = con.prepareStatement(sql.toString())) {
+
+			for (int i = 0; i < parametros.size(); i++) {
+				Object valor = parametros.get(i);
+				if (valor instanceof Integer) {
+					ps.setInt(i + 1, (Integer) valor);
+				} else {
+					ps.setString(i + 1, (String) valor);
+				}
+			}
+
+			try (ResultSet rs = ps.executeQuery()) {
+				while (rs.next()) {
+					lista.add(mapear(rs));
+				}
+			}
+		} catch (Exception e) {
+			e.printStackTrace();
+		}
+
+		return lista;
+	}
+
 	private LibroModel mapear(ResultSet rs) throws SQLException {
 		LibroModel libro = new LibroModel();
 		libro.setId(rs.getInt("id_libro"));
