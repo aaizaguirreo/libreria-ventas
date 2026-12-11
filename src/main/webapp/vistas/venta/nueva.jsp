@@ -26,6 +26,17 @@
 	<div class="alert alert-danger">La cantidad supera el stock disponible de ese libro.</div>
 </c:if>
 
+<c:if test="${not empty requestScope.exitoVenta}">
+	<div class="alert alert-success">
+		<c:out value="${requestScope.exitoVenta}"/>
+	</div>
+</c:if>
+<c:if test="${not empty requestScope.errorVenta}">
+	<div class="alert alert-danger">
+		<c:out value="${requestScope.errorVenta}"/>
+	</div>
+</c:if>
+
 <div class="card mb-3">
 	<div class="card-header">Cliente</div>
 	<div class="card-body">
@@ -156,6 +167,14 @@
 		</c:choose>
 	</div>
 </div>
+
+<c:if test="${not empty sessionScope.carrito}">
+	<div class="mt-3 d-flex justify-content-end">
+		<form method="post" action="${pageContext.request.contextPath}/venta?accion=registrar" class="m-0">
+			<button type="submit" class="btn btn-primary btn-lg">Registrar venta</button>
+		</form>
+	</div>
+</c:if>
 
 <script>
 	var urlVenta = "${pageContext.request.contextPath}/venta";

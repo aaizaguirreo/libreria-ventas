@@ -16,6 +16,7 @@ import com.libreria.factory.DAOFactory;
 import com.libreria.model.ClienteVentaModel;
 import com.libreria.model.DetalleVentaModel;
 import com.libreria.model.LibroVentaModel;
+import com.libreria.model.UsuarioModel;
 
 @WebServlet("/venta")
 public class VentaServlet extends HttpServlet {
@@ -43,16 +44,32 @@ public class VentaServlet extends HttpServlet {
 			buscarLibro(request, response, modelo);
 			break;
 		case "agregarItem":
-			if (esPost(request)) { agregarItem(request, response, modelo); } 
-			else { volverANueva(request, response); }
+			if (esPost(request)) {
+				agregarItem(request, response, modelo);
+			} else {
+				volverANueva(request, response);
+			}
 			break;
 		case "quitarItem":
-			if (esPost(request)) { quitarItem(request, response); } 
-			else { volverANueva(request, response); }
+			if (esPost(request)) {
+				quitarItem(request, response);
+			} else {
+				volverANueva(request, response);
+			}
 			break;
 		case "vaciar":
-			if (esPost(request)) { vaciar(request, response); } 
-			else { volverANueva(request, response); }
+			if (esPost(request)) {
+				vaciar(request, response);
+			} else {
+				volverANueva(request, response);
+			}
+			break;
+		case "registrar":
+			if (esPost(request)) {
+				registrar(request, response, modelo);
+			} else {
+				volverANueva(request, response);
+			}
 			break;
 		case "nueva":
 		default:
@@ -66,21 +83,26 @@ public class VentaServlet extends HttpServlet {
 		request.getRequestDispatcher("/vistas/venta/nueva.jsp").forward(request, response);
 	}
 
-	private void buscarCliente(HttpServletRequest request, HttpServletResponse response, VentaDAO modelo) throws ServletException, IOException {
+	private void buscarCliente(HttpServletRequest request, HttpServletResponse response, VentaDAO modelo)
+			throws ServletException, IOException {
 
 		String documento = limpiar(request.getParameter("documento"));
 		ClienteVentaModel cliente = modelo.buscarClientePorDocumento(documento);
 
 		HttpSession sesion = request.getSession();
-		if (cliente != null) { sesion.setAttribute("clienteVenta", cliente); } 
-		else { sesion.removeAttribute("clienteVenta"); }
+		if (cliente != null) {
+			sesion.setAttribute("clienteVenta", cliente);
+		} else {
+			sesion.removeAttribute("clienteVenta");
+		}
 
 		request.setAttribute("documentoBuscado", documento);
 		request.setAttribute("clienteBuscado", cliente);
 		request.getRequestDispatcher("/vistas/venta/fragmentoCliente.jsp").forward(request, response);
 	}
 
-	private void buscarLibro(HttpServletRequest request, HttpServletResponse response, VentaDAO modelo) throws ServletException, IOException {
+	private void buscarLibro(HttpServletRequest request, HttpServletResponse response, VentaDAO modelo)
+			throws ServletException, IOException {
 
 		String texto = limpiar(request.getParameter("texto"));
 
@@ -89,7 +111,8 @@ public class VentaServlet extends HttpServlet {
 		request.getRequestDispatcher("/vistas/venta/fragmentoLibro.jsp").forward(request, response);
 	}
 
-	private void agregarItem(HttpServletRequest request, HttpServletResponse response, VentaDAO modelo) throws IOException {
+	private void agregarItem(HttpServletRequest request, HttpServletResponse response, VentaDAO modelo)
+			throws IOException {
 
 		List<DetalleVentaModel> carrito = obtenerCarrito(request);
 		String isbn = limpiar(request.getParameter("isbn"));
@@ -145,8 +168,58 @@ public class VentaServlet extends HttpServlet {
 		redirigir(request, response, "exito=vaciado");
 	}
 
+	private void registrar(HttpServletRequest request, HttpServletResponse response, VentaDAO modelo)
+			throws ServletException, IOException {
+
+		HttpSession sesion = request.getSession(false);
+		ClienteVentaModel cliente = (sesion != null)
+				? (ClienteVentaModel) sesion.getAttribute("clienteVenta")
+				: null;
+		List<DetalleVentaModel> carrito = obtenerCarrito(request);
+
+		if (cliente == null) {
+			request.setAttribute("errorVenta", "Debe seleccionar un cliente antes de registrar la venta.");
+			request.getRequestDispatcher("/vistas/venta/nueva.jsp").forward(request, response);
+			return;
+		}
+
+		if (carrito.isEmpty()) {
+			request.setAttribute("errorVenta", "El carrito está vacío. Agregue al menos un libro.");
+			request.getRequestDispatcher("/vistas/venta/nueva.jsp").forward(request, response);
+			return;
+		}
+
+		UsuarioModel usuario = (sesion != null)
+				? (UsuarioModel) sesion.getAttribute("usuarioLogueado")
+				: null;
+
+		if (usuario == null) {
+			request.setAttribute("errorVenta", "No se encontró un vendedor en sesión.");
+			request.getRequestDispatcher("/vistas/venta/nueva.jsp").forward(request, response);
+			return;
+		}
+
+		try {
+			int idVenta = modelo.registrarVenta(cliente.getId(), usuario.getId(), carrito);
+
+			sesion.removeAttribute("carrito");
+			sesion.removeAttribute("clienteVenta");
+
+			request.setAttribute("exitoVenta", "Venta registrada correctamente. N° de venta: " + idVenta);
+			request.setAttribute("idVentaRegistrada", idVenta);
+			request.getRequestDispatcher("/vistas/venta/nueva.jsp").forward(request, response);
+
+		} catch (Exception e) {
+			e.printStackTrace();
+			request.setAttribute("errorVenta", "No se pudo registrar la venta: " + e.getMessage());
+			request.getRequestDispatcher("/vistas/venta/nueva.jsp").forward(request, response);
+		}
+	}
+
 	private LibroVentaModel buscarLibroPorIsbn(VentaDAO modelo, String isbn) {
-		if (isbn.isEmpty()) { return null; }
+		if (isbn.isEmpty()) {
+			return null;
+		}
 
 		for (LibroVentaModel libro : modelo.buscarLibros(isbn)) {
 			if (isbn.equals(libro.getIsbn())) {
