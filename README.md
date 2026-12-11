@@ -19,7 +19,7 @@ Aplicación web con Java (servlet 4.0, JSP/JSTL, JDBC, patrones DAO y Factory) y
 - Mantenimiento de libros y sus categorías.
 
 ## Tecnologías
-- Java 21 LTS (compatible también con JDK 25; el proyecto compila con `--release 21`).
+- Java 17 LTS (compatible con JDK 17 o 21; el proyecto compila con `--release 17`)
 - Eclipse IDE for Enterprise Java and Web Developers
 - Apache Tomcat v9.0 (Servlet 4.0), registrado en Eclipse con el nombre exacto `Apache Tomcat v9.0`.
 - MySQL 8
@@ -42,6 +42,6 @@ Aplicación web con Java (servlet 4.0, JSP/JSTL, JDBC, patrones DAO y Factory) y
 1. Clonar el repositorio.
 2. En MySQL Workbench, ejecutar en este orden los scripts de la carpeta `sql/`: `01_esquema.sql`, `02_datos.sql` y `03_procedimientos.sql`.
 3. En Eclipse: File → Import → Existing Projects into Workspace.
-4. Verificar la configuración del proyecto: Java Compiler 21 y Project Facets → Java 21 / Dynamic Web Module 4.0. Funciona con JDK 21 o JDK 25.
+4. Verificar la configuración del proyecto: Java Compiler 17 y Project Facets → Java 17 / Dynamic Web Module 4.0. Funciona con JDK 17 o 21.
 5. Registrar Tomcat con el nombre exacto `Apache Tomcat v9.0` y ejecutar Run on Server.
 6. Abrir `http://localhost:8080/libreria-ventas/login`.
