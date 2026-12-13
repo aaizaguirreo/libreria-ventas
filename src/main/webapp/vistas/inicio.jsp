@@ -13,6 +13,12 @@
 			(<c:out value="${sessionScope.usuarioLogueado.rol}"/>)
 		</div>
 
+		<c:if test="${param.error == 'permiso'}">
+			<div class="alert alert-warning">
+				No tienes permisos para acceder a esa sección.
+			</div>
+		</c:if>
+
 		<p class="text-muted">Usa el menú superior para navegar según tu rol.</p>
 
 		<%@ include file="/WEB-INF/vistas/comun/pie.jspf" %>
