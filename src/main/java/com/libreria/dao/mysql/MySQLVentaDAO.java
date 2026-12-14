@@ -140,7 +140,7 @@ public class MySQLVentaDAO implements VentaDAO {
 
 				int filasStock = psStock.executeUpdate();
 				if (filasStock == 0) {
-					throw new SQLException("Stock insuficiente para el libro: " + item.getLibro().getTitulo());
+					throw new IllegalStateException("Stock insuficiente para el libro: " + item.getLibro().getTitulo());
 				}
 
 				psDetalle.setInt(1, idVenta);
