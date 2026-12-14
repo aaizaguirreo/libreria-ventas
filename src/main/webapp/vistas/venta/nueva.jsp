@@ -170,8 +170,8 @@
 
 <c:if test="${not empty sessionScope.carrito}">
 	<div class="mt-3 d-flex justify-content-end">
-		<form method="post" action="${pageContext.request.contextPath}/venta?accion=registrar" class="m-0">
-			<button type="submit" class="btn btn-primary btn-lg">Registrar venta</button>
+		<form id="formRegistrarVenta" method="post" action="${pageContext.request.contextPath}/venta?accion=registrar" class="m-0">
+			<button id="btnRegistrarVenta" type="submit" class="btn btn-primary btn-lg">Registrar venta</button>
 		</form>
 	</div>
 </c:if>
@@ -228,6 +228,17 @@
 		cantidad.disabled = false;
 
 		document.getElementById("btnAgregar").disabled = false;
+	}
+
+	var formVenta = document.getElementById("formRegistrarVenta");
+	if (formVenta) {
+		formVenta.addEventListener("submit", function() {
+			var btn = document.getElementById("btnRegistrarVenta");
+			if (btn) {
+				btn.disabled = true;
+				btn.textContent = "Registrando...";
+			}
+		});
 	}
 </script>
 

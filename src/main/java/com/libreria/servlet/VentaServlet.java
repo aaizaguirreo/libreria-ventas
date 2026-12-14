@@ -21,6 +21,7 @@ import com.libreria.model.UsuarioModel;
 @WebServlet("/venta")
 public class VentaServlet extends HttpServlet {
 	private static final long serialVersionUID = 1L;
+	private static final String ATTR_REGISTRANDO = "registrandoVentaEnProceso";
 
 	@Override
 	protected void service(HttpServletRequest request, HttpServletResponse response)
@@ -199,6 +200,14 @@ public class VentaServlet extends HttpServlet {
 			return;
 		}
 
+		Boolean enProceso = (Boolean) sesion.getAttribute(ATTR_REGISTRANDO);
+		if (Boolean.TRUE.equals(enProceso)) {
+			request.setAttribute("errorVenta", "Ya se está procesando la venta. Espere un momento.");
+			request.getRequestDispatcher("/vistas/venta/nueva.jsp").forward(request, response);
+			return;
+		}
+
+		sesion.setAttribute(ATTR_REGISTRANDO, Boolean.TRUE);
 		try {
 			int idVenta = modelo.registrarVenta(cliente.getId(), usuario.getId(), carrito);
 
@@ -211,8 +220,11 @@ public class VentaServlet extends HttpServlet {
 
 		} catch (Exception e) {
 			e.printStackTrace();
-			request.setAttribute("errorVenta", "No se pudo registrar la venta: " + e.getMessage());
+			request.setAttribute("errorVenta",
+					"No se pudo registrar la venta. Verifique el stock disponible o vuelva a intentarlo.");
 			request.getRequestDispatcher("/vistas/venta/nueva.jsp").forward(request, response);
+		} finally {
+			sesion.removeAttribute(ATTR_REGISTRANDO);
 		}
 	}
 
