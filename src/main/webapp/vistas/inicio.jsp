@@ -18,6 +18,10 @@
 				No tienes permisos para acceder a esa sección.
 			</div>
 		</c:if>
+		
+		<c:if test="${sessionScope.usuarioLogueado.rol == 'ADMIN'}">
+			<p class="text-muted">Sesiones activas: <strong>${applicationScope.sesionesActivas}</strong></p>
+		</c:if>
 
 		<p class="text-muted">Usa el menú superior para navegar según tu rol.</p>
 
