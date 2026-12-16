@@ -7,16 +7,20 @@ Aplicación web con Java (servlet 4.0, JSP/JSTL, JDBC, patrones DAO y Factory) y
 | Integrante | Rol |
 |---|---|
 | I1 - Raúl Aarón Izaguirre Olortegui | Coordinación y plataforma |
-| I2 (nombre) | Catálogo |
-| I3 (nombre) | Clientes y acceso |
-| I4 (nombre) | Transacción de venta |
-| I5 (nombre) | Datos y reportes |
+| I2 - Castro Albarrán, Diego Alonso | Catálogo |
+| I3 - Gose Quispe, Zadith Benjamin | Clientes y acceso |
+| I4 - Salvatierra Auquipuma, Omar Sebastián | Transacción de venta |
+| I5 - Sembrera Rojas Gianpiero | Datos y reportes |
 
-## Estado actual (en elaboración)
-- Login, logout y sesiones.
-- Esquema de la base de datos.
-- Datos de prueba.
-- Mantenimiento de libros y sus categorías.
+## Funcionalidades
+- **Acceso y seguridad:** Inicio y cierre de sesión, manejo de sesiones y filtro de autenticación por rol (ADMIN / VENDEDOR).
+- **Mantenimientos:** Categorías, libros y clientes (listar, registrar, editar y eliminar lógico), con validaciones en servidor (y validación en cliente en el formulario de clientes).
+- **Consultas:**
+  - Catálogo de libros con filtros (texto, categoría y solo con stock) mediante AJAX.
+  - Ventas por cliente, con visualización del detalle de venta por AJAX.
+- **Venta:** Registro de venta con carrito en sesión, búsqueda de cliente/libro, control de stock y transacción JDBC (`commit`/`rollback`) al registrar.
+- **Reportes (ADMIN):** Ventas por rango de fechas y libros más vendidos (procedimientos almacenados, consulta con `CallableStatement`).
+- **Componentes web:** Custom Tag `<lib:moneda>` para formatear montos, listener de conexión a BD al iniciar la aplicación y listener/contador de sesiones activas (visible para ADMIN).
 
 ## Tecnologías
 - Java 17 LTS (compatible con JDK 17 o 21; el proyecto compila con `--release 17`)
@@ -34,6 +38,7 @@ Aplicación web con Java (servlet 4.0, JSP/JSTL, JDBC, patrones DAO y Factory) y
 - Scripts (ejecutar en este orden):
   - `sql/01_esquema.sql`: crea la base de datos, el usuario y las tablas.
   - `sql/02_datos.sql`: carga roles, usuarios, categorías, libros y datos de prueba.
+  - `sql/03_procedimientos.sql` — crea procedimientos almacenados de reportes.
 - Credenciales de prueba:
   - "admin", "admin123"
   - "vendedor", "vendedor123"
