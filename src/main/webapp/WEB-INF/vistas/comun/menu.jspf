@@ -1,0 +1,85 @@
+<%@ page pageEncoding="UTF-8" %>
+<nav class="navbar navbar-expand-lg navbar-dark navbar-libreria">
+	<div class="container-fluid">
+		<a class="navbar-brand" href="${pageContext.request.contextPath}/vistas/inicio.jsp">Librería</a>
+
+		<button class="navbar-toggler" type="button" data-bs-toggle="collapse"
+			data-bs-target="#menuPrincipal" aria-controls="menuPrincipal"
+			aria-expanded="false" aria-label="Mostrar menú">
+			<span class="navbar-toggler-icon"></span>
+		</button>
+
+		<div class="collapse navbar-collapse" id="menuPrincipal">
+			<ul class="navbar-nav me-auto">
+
+				<c:if test="${sessionScope.usuarioLogueado.rol == 'ADMIN'}">
+					<li class="nav-item">
+						<a class="nav-link" href="${pageContext.request.contextPath}/categoria">Categorías</a>
+					</li>
+					<li class="nav-item">
+						<a class="nav-link" href="${pageContext.request.contextPath}/libro">Libros</a>
+					</li>
+				</c:if>
+
+				<li class="nav-item">
+					<a class="nav-link" href="${pageContext.request.contextPath}/cliente">Clientes</a>
+				</li>
+
+				<li class="nav-item dropdown">
+					<a class="nav-link dropdown-toggle" href="#" role="button"
+						data-bs-toggle="dropdown" aria-expanded="false">Consultas</a>
+					<ul class="dropdown-menu">
+						<li>
+							<a class="dropdown-item" href="${pageContext.request.contextPath}/consulta/catalogo">Catálogo</a>
+						</li>
+						<li>
+							<a class="dropdown-item" href="${pageContext.request.contextPath}/consulta/ventas-cliente">Ventas por cliente</a>
+						</li>
+					</ul>
+				</li>
+
+				<c:if test="${sessionScope.usuarioLogueado.rol == 'ADMIN'}">
+					<li class="nav-item dropdown">
+						<a class="nav-link dropdown-toggle" href="#" role="button"
+							data-bs-toggle="dropdown" aria-expanded="false">Reportes</a>
+						<ul class="dropdown-menu">
+							<li>
+								<a class="dropdown-item" href="${pageContext.request.contextPath}/reporte/ventas-fechas">Ventas por fechas</a>
+							</li>
+							<li>
+								<a class="dropdown-item" href="${pageContext.request.contextPath}/reporte/libros-vendidos">Libros más vendidos</a>
+							</li>
+						</ul>
+					</li>
+				</c:if>
+
+				<li class="nav-item">
+					<a class="nav-link" href="${pageContext.request.contextPath}/venta?accion=nueva">Ventas</a>
+				</li>
+			</ul>
+
+			<ul class="navbar-nav">
+				<c:choose>
+					<c:when test="${not empty sessionScope.usuarioLogueado}">
+						<li class="nav-item">
+							<span class="navbar-text me-3">
+								<c:out value="${sessionScope.usuarioLogueado.nombres}"/>
+								(<c:out value="${sessionScope.usuarioLogueado.rol}"/>)
+							</span>
+						</li>
+						<li class="nav-item">
+							<a class="btn btn-outline-light btn-sm"
+								href="${pageContext.request.contextPath}/logout">Cerrar sesión</a>
+						</li>
+					</c:when>
+					<c:otherwise>
+						<li class="nav-item">
+							<a class="btn btn-outline-light btn-sm"
+								href="${pageContext.request.contextPath}/login">Iniciar sesión</a>
+						</li>
+					</c:otherwise>
+				</c:choose>
+			</ul>
+		</div>
+	</div>
+</nav>
