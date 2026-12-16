@@ -17,4 +17,7 @@ public interface ClienteDAO {
     // Consulta de ventas por cliente
     List<VentaResumenModel> listarVentas(int idCliente);
     List<DetalleResumenModel> listarDetalleVenta(int idVenta);
+
+public interface ClienteDAO {
+
 }

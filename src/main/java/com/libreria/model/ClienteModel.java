@@ -89,4 +89,7 @@ public class ClienteModel implements Serializable {
     public void setEstado(int estado) {
         this.estado = estado;
     }
+
+public class ClienteModel{
+
 }

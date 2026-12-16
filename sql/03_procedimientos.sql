@@ -20,3 +20,30 @@ BEGIN
 	ORDER BY v.fecha ASC, v.id_venta ASC;
 END$$
 DELIMITER ;
+
+----------------------------------------------
+-------- REPORTE LIBROS MÁS VENDIDOS ---------
+----------------------------------------------
+DROP PROCEDURE IF EXISTS sp_libros_mas_vendidos;
+DELIMITER $$
+CREATE PROCEDURE sp_libros_mas_vendidos(
+	IN p_inicio DATE,
+	IN p_fin DATE,
+	IN p_top INT
+)
+BEGIN
+	SELECT
+		l.id_libro            AS id_libro,
+		l.titulo              AS titulo,
+		SUM(dv.cantidad)      AS unidades_vendidas,
+		SUM(dv.subtotal)      AS monto_total
+	FROM detalle_venta dv
+	INNER JOIN venta v  ON v.id_venta  = dv.id_venta
+	INNER JOIN libro l  ON l.id_libro = dv.id_libro
+	WHERE v.fecha >= p_inicio
+	  AND v.fecha <  DATE_ADD(p_fin, INTERVAL 1 DAY)
+	GROUP BY l.id_libro, l.titulo
+	ORDER BY unidades_vendidas DESC, monto_total DESC, l.titulo ASC
+	LIMIT p_top;
+END$$
+DELIMITER ;
